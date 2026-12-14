@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07182b">
+<title>Captain Manu's Birthday Adventure</title>
+<style>
+:root{--navy:#07182b;--deep:#0b2740;--gold:#ffd77a;--cream:#fff5df;--pink:#ffb7c9;--aqua:#8de8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 30%,#214b68,#07182b 65%)}
+.gate-card{width:min(480px,100%);padding:32px 25px;text-align:center;border:1px solid #d9b76c88;border-radius:24px;background:#07182beF;box-shadow:0 20px 80px #0009}
+.mark{font-size:3rem}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font:700 .72rem Arial,sans-serif}
+h1,h2,h3{font-weight:normal}h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.02;margin:.3em 0}h2{font-size:clamp(2rem,5vw,3.5rem);margin:.2em 0 .45em}p{line-height:1.7;color:#f8e9ce}
+input[type=password]{width:100%;padding:14px;border-radius:12px;border:1px solid #d9b76c88;background:#102b43;color:white;margin:12px 0}
+.btn{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(110deg,#f6c96c,#ffe8a9);color:#17263a;font-weight:bold;box-shadow:0 8px 25px #0004;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.ghost{background:transparent;border:1px solid #e9cc8a;color:var(--cream);box-shadow:none}
+#error{min-height:1.4em;color:#ffb7c9;font: .9rem Arial}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(14px,4vw,50px);background:#061525eF;border-bottom:1px solid #ffffff20;backdrop-filter:blur(12px)}
+.brand{color:var(--gold);font-weight:bold;letter-spacing:.08em}nav .links{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#f9e8c8;text-decoration:none;font: .78rem Arial,sans-serif}
+.music{display:flex;align-items:center;gap:8px}.music button{padding:8px 13px;font: .8rem Arial,sans-serif}
+section{padding:90px 22px;max-width:1100px;margin:auto;scroll-margin-top:70px}.hero{min-height:88vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;max-width:none;background:radial-gradient(ellipse at 50% 100%,#1e7190 0,#0b3552 35%,#07182b 75%)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(155deg,transparent 0 42px,#8de8e30b 43px 45px);animation:drift 18s linear infinite}
+@keyframes drift{to{background-position:500px 0}}
+.sun{position:absolute;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#ffe7a2,#e9a95c88 65%,transparent 70%);top:15%;right:12%;filter:blur(2px)}
+.ship{font-size:clamp(4rem,12vw,8rem);filter:drop-shadow(0 12px 12px #0008);animation:sail 5s ease-in-out infinite}
+@keyframes sail{50%{transform:translate(20px,-12px) rotate(2deg)}}
+.hero-content{position:relative;z-index:1;max-width:800px;padding:30px}.hero h1 span{color:var(--gold);text-shadow:0 0 25px #ffd77a66}
+.hero p{max-width:650px;margin:20px auto 28px}.scrollhint{font: .75rem Arial,sans-serif;letter-spacing:.18em;color:#cce8e8;margin-top:45px}
+.mapline{border:1px dashed #e8c77b88;border-radius:24px;padding:25px;background:linear-gradient(135deg,#b78a4b1a,#fff2d00a)}
+.center{text-align:center}.tag{display:inline-block;border:1px solid #e6c77e88;color:var(--gold);border-radius:999px;padding:7px 13px;font: .72rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px}
+.card{background:linear-gradient(145deg,#15334b,#0b2136);border:1px solid #d9b76c44;border-radius:20px;padding:22px;min-height:160px}
+.card .emoji{font-size:2rem}.card h3{color:var(--gold);font-size:1.4rem;margin:12px 0 6px}.card p{font-size:.96rem;margin:0}
+.memory{background:linear-gradient(135deg,#fff0d9,#e8c99a);color:#342b24;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 14px 35px #0003}.memory p{color:#45382b}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:24px}
+.photo{min-height:210px;border:1px dashed #e6c77e88;border-radius:16px;background:#0d2940;display:grid;place-items:center;text-align:center;overflow:hidden;color:#f6dfb2;padding:12px}
+.photo img{width:100%;height:230px;object-fit:cover;display:block}.photo small{font: .8rem Arial,sans-serif;line-height:1.5}
+
+.slideshow{max-width:760px;margin:26px auto 0;position:relative;background:#061525;border:1px solid #d9b76c66;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px #0006}
+.slide{display:none;position:relative;min-height:300px;aspect-ratio:4/5;background:#0d2940}
+.slide.active{display:block;animation:fadeSlide .75s ease}
+@keyframes fadeSlide{from{opacity:.35;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+.slide img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;background:#07182b}
+.slide-caption{position:absolute;left:0;right:0;bottom:0;padding:42px 18px 18px;background:linear-gradient(transparent,#061525ed);color:#fff4dc;text-align:left}
+.slide-caption strong{display:block;color:#ffd77a;font-size:1.1rem;font-weight:normal;margin-bottom:5px}
+.slide-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px}
+.slide-controls button{border:1px solid #e9cc8a88;background:#ffffff0d;color:#fff4dc;border-radius:999px;padding:9px 16px}
+.slide-dots{display:flex;gap:7px;justify-content:center}
+.slide-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff55}
+.slide-dots button.active{background:#ffd77a}
+
+.future{background:radial-gradient(ellipse at top,#263d72,#0b1c36 65%);border-radius:28px;padding:30px;border:1px solid #a6b9ff55}
+.future-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.future-list span{padding:10px 14px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff25}
+.treasure{font-size:5rem;cursor:pointer;display:inline-block;transition:.3s;filter:drop-shadow(0 10px 15px #0007)}.treasure:hover{transform:scale(1.1) rotate(-5deg)}
+.quizbox{max-width:650px;margin:20px auto;background:#102b43;border:1px solid #d9b76c55;padding:22px;border-radius:20px}
+.quizbox button{margin:6px}.answer{display:block;width:100%;text-align:left;border:1px solid #ffffff30;background:#ffffff0b;color:var(--cream);padding:12px;border-radius:12px;margin:8px 0}
+.answer:hover{background:#ffffff20}
+.letter{display:none;text-align:left;background:#fff4df;color:#342b24;border-radius:18px;padding:clamp(20px,5vw,42px);line-height:1.9;box-shadow:0 15px 45px #0005;white-space:pre-line}
+.letter p{color:#44372e}.stars{background:radial-gradient(ellipse at center,#253b70,#09172c 70%);text-align:center;border-radius:28px;padding:55px 20px;position:relative;overflow:hidden}
+.stars:before{content:"✦   ·   ✧    ·   ✦      ·     ✧";position:absolute;inset:10px;color:#fff8;letter-spacing:1.2em;font-size:1.4rem;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35}}
+footer{text-align:center;padding:35px;color:#a9c0cf;font: .8rem Arial,sans-serif}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.conf{position:absolute;top:-20px;font-size:20px;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+.hidden{display:none!important}
+@media(max-width:650px){nav{align-items:flex-start;flex-wrap:wrap}nav .links{order:3;width:100%;overflow:auto;padding-bottom:3px}.music{margin-left:auto}section{padding:65px 18px}.hero{min-height:82vh}}
+</style>
+</head>
+<body>
+<div id="gate">
+ <div class="gate-card">
+  <div class="mark">🏴‍☠️</div><div class="eyebrow">A secret voyage awaits</div>
+  <h1>Ahoy, <span style="color:var(--gold)">Captain Manu!</span></h1>
+  <p>A little adventure has been prepared just for you. Enter the secret word to unlock your birthday treasure.</p>
+  <input id="pass" type="password" placeholder="Your secret word" autocomplete="off">
+  <button class="btn" id="unlock">Unlock the treasure ✨</button>
+  <div id="error"></div>
+  <small style="color:#9eb3c4;font: .72rem Arial">Hint: a special secret word chosen by Rishita.</small>
+ </div>
+</div>
+<div id="confetti"></div>
+<nav>
+ <div class="brand">☠ THE MANU VOYAGE</div>
+ <div class="links"><a href="#memories">MEMORIES</a><a href="#mission">MISSION</a><a href="#future">FUTURE</a><a href="#letter">LETTER</a></div>
+ <div class="music"><button class="btn ghost" id="musicBtn">♫ Play our song</button><audio id="song" src="paper-rings.mp3" preload="none" loop></audio></div>
+</nav>
+<main>
+<section class="hero" id="home">
+ <div class="sun"></div>
+ <div class="hero-content">
+  <div class="eyebrow">A birthday adventure made with love</div>
+  <div class="ship">⛵</div>
+  <h1>Happy Birthday,<br><span>Captain Manu!</span></h1>
+  <p>Set sail across the Grand Line. Your birthday treasure is waiting, and this little voyage was created by your favourite person, Rishita. ❤️</p>
+  <a class="btn" href="#map" style="display:inline-block;text-decoration:none">Begin the adventure 🗺️</a>
+  <div class="scrollhint">SCROLL TO DISCOVER YOUR TREASURE ↓</div>
+ </div>
+</section>
+<section id="map">
+ <div class="mapline center">
+  <span class="tag">Chapter 01 · The treasure map</span>
+  <h2>Your adventure starts here</h2>
+  <p>Every great voyage begins with a map. Follow the chapters, collect the memories, and discover the treasure waiting at the end.</p>
+  <div class="cards">
+   <div class="card"><div class="emoji">🌊</div><h3>Island of Memories</h3><p>Two little moments that became part of our story.</p></div>
+   <div class="card"><div class="emoji">🧭</div><h3>The Captain's Mission</h3><p>A few playful challenges before you find the treasure.</p></div>
+   <div class="card"><div class="emoji">💛</div><h3>The Next Adventure</h3><p>Dreams, destinations and memories still waiting for us.</p></div>
+  </div>
+ </div>
+</section>
+<section id="memories">
+ <div class="center"><span class="tag">Chapter 02 · Our story</span><h2>Little moments, big memories</h2><p>Some beginnings are unexpected. Ours started with an RCB win, a Snapchat crash, and a conversation I still remember.</p></div>
+ <div class="memory"><span class="tag" style="color:#805b25;border-color:#805b2566">Memory No. 01</span><h3>📱 The Snapchat + RCB beginning</h3><p>Our first conversation — right around the time Snapchat crashed because RCB won. Who knew that one unexpected moment would become such a special beginning?</p></div>
+ <div class="memory"><span class="tag" style="color:#805b25;border-color:#805b2566">Memory No. 02</span><h3>🖤 27th June</h3><p>Our first meet. You were wearing black, and somehow that day stayed with me. A date, an outfit, a moment — little details that became a memory I keep close.</p></div>
+ <div class="center"><h3 style="color:var(--gold)">Our cinematic photo album</h3><p>Add your 5–10 favourite photos to turn this into your own slideshow.</p></div>
+ <div class="slideshow" id="gallery" aria-label="Our memories photo slideshow">
+  <div class="slide active"><img src="memory-charminar.webp" alt="Rishita and Manu together at Charminar at night"><div class="slide-caption"><strong>📍 A night to remember</strong>Some places become special because of the person standing beside you. ❤️</div></div>
+  <div class="slide"><img src="memory-manu-selfie.webp" alt="Manu wearing a playful straw hat"><div class="slide-caption"><strong>🤠 Captain Manu</strong>My favourite person, with his own main-character energy.</div></div>
+  <div class="slide"><img src="memory-manu-bike.webp" alt="Manu standing beside his motorcycle on a green road"><div class="slide-caption"><strong>🏍️ Ready for the next adventure</strong>One day, so many roads and destinations to explore together.</div></div>
+  <div class="slide"><img src="memory-beach.webp" alt="Rishita and Manu sharing a playful moment at the beach"><div class="slide-caption"><strong>🌊 Our little beach moment</strong>Every place feels a little more beautiful when I'm exploring it with you.</div></div>
+  <div class="slide-controls"><button type="button" id="prevSlide" aria-label="Previous photo">←</button><div class="slide-dots" id="slideDots" aria-label="Choose photo"></div><button type="button" id="nextSlide" aria-label="Next photo">→</button></div>
+ </div>
+ <p class="center" style="font-size:.82rem">Photo spaces are placeholders until your pictures are added to the website.</p>
+</section>
+<section id="mission">
+ <div class="center"><span class="tag">Chapter 03 · Captain's mission</span><h2>Find the birthday treasure</h2><p>Captain Manu, answer these three questions to reveal the treasure chest.</p><div class="treasure" id="chest" title="Complete the quiz to unlock">🔒</div><div id="quizProgress" style="color:var(--gold);font: .85rem Arial">0 / 3 missions complete</div></div>
+ <div class="quizbox" id="quiz">
+  <h3 id="qTitle">Mission 1: A little memory check</h3><p id="qText">What was happening around the time of our first conversation?</p>
+  <div id="answers"></div><p id="feedback" aria-live="polite"></p>
+  <button class="btn" id="next" disabled>Next mission →</button>
+ </div>
+ <div class="center hidden" id="unlocked"><h2 style="color:var(--gold)">Treasure unlocked! 🎉</h2><p>You found it, Captain. But the most precious treasure is still the memories we make.</p><div style="font-size:4rem">💎🎁💛</div><button class="btn" onclick="document.querySelector('#future').scrollIntoView({behavior:'smooth'})">Open the next chapter</button></div>
+</section>
+<section id="future">
+ <div class="future center">
+  <span class="tag">Chapter 04 · The places we will go</span>
+  <h2>The Places We Will Go 🌍</h2>
+  <p>I never wanted to know every detail of your past. I want to be part of your future — the part where we make memories, travel from one place to another, and slowly fulfil the bucket list I have imagined with you.</p>
+  <div class="future-list"><span>🚗 Spontaneous road trips</span><span>🌅 Watching beautiful sunsets</span><span>🏞️ Exploring new places</span><span>🍜 Trying food in new cities</span><span>📸 Collecting little memories</span><span>✨ Making our own traditions</span></div>
+  <p style="margin-top:25px">There are so many places to see and so many stories still unwritten. I hope we get to live them, one adventure at a time. ❤️</p>
+ </div>
+</section>
+<section id="letter">
+ <div class="center"><span class="tag">Chapter 05 · The real treasure</span><h2>A letter from Rishita</h2><p>Your final treasure is waiting. Tap the envelope when you're ready.</p><div class="treasure" id="envelope" role="button" tabindex="0">💌</div><p id="letterHint" style="color:var(--gold)">A little piece of my heart, just for you.</p></div>
+ <article class="letter" id="letterText">
+  <h2 style="color:#815b2d">Manu ❤️</h2>
+  <p>Happy birthday to someone who makes even ordinary moments feel special.</p>
+  <p>Everything about you is special to me — your presence, your smile, even your anger. There isn't a single part of you I don't admire. From the moment we met, you quietly brought peace into parts of my life I didn't even realise needed healing. My feelings grew from the gratitude I felt for that peace.</p>
+  <p>I love the way you care for me when we're together and how your words give me strength. I deeply respect the way you know your worth and put yourself first. Please never lose that part of you.</p>
+  <p>I wish you the absolute best in everything you do and the brightest future ahead. I hope I get to be right there beside you through it all. I never wanted to know every detail of your past; I want to be part of your future — travelling from one place to another, making memories, laughing at silly things, and completing the bucket list I have in my heart for us.</p>
+  <p>I'll keep making memories with you. I'll stand beside you through ups and downs. I'll never stop teasing you 😂, and I'll keep choosing you every day.</p>
+  <p>And honestly, you make everything around you feel special. So today, I hope the world gives a little of that magic back to you.</p>
+  <p>Happy birthday, Manu. Keep dreaming big, keep being yourself, and keep chasing your adventures. Your next chapter is going to be amazing.</p>
+  <p style="font-size:1.2rem;color:#815b2d">Your favourite person, always. ❤️</p>
+  <p style="text-align:right">— Rishita</p>
+ </article>
+</section>
+<section>
+ <div class="stars">
+  <span class="tag">Final chapter · 15 December 2026</span>
+  <h2 style="position:relative">Happy Birthday, Manu! 🎂</h2>
+  <p style="position:relative;max-width:650px;margin:15px auto">May your life be filled with adventures, laughter, good health, big wins and dreams that come true. Keep shining, Captain. The best journeys are still ahead of you.</p>
+  <div style="font-size:3.5rem;position:relative">🌙 ✨ 🎆 🎂 ✨</div>
+  <button class="btn" id="celebrate">Celebrate, Captain! 🎉</button>
+  <p style="position:relative;margin-top:24px;color:#ffd77a">Made with love, just for you — Rishita ❤️</p>
+ </div>
+</section>
+</main>
+<footer>THE MANU VOYAGE · A little birthday universe made by Rishita</footer>
+<script>
+const SECRET="kerashi";
+const gate=document.getElementById('gate');
+function unlock(){if(document.getElementById('pass').value.trim().toLowerCase()===SECRET){gate.classList.add('hidden');burst();}else{document.getElementById('error').textContent="Not quite, Captain. Try your secret word again."}}
+document.getElementById('unlock').addEventListener('click',unlock);
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function burst(){const box=document.getElementById('confetti');for(let i=0;i<65;i++){let s=document.createElement('span');s.className='conf';s.textContent=['✨','💛','🌸','🎉','⭐'][i%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*1.5+'s';box.appendChild(s);setTimeout(()=>s.remove(),5500)}}
+const qs=[
+ {q:"What was happening around the time of our first conversation?",a:["Snapchat crashed after RCB won","A treasure map got lost","We were watching an anime movie"],correct:0,why:"The Snapchat + RCB moment — the unexpected beginning of our story!"},
+ {q:"When was our first meet?",a:["15 December","27th June","1st January"],correct:1,why:"27th June — and you were wearing black. 🖤"},
+ {q:"Which captain is Manu's birthday adventure inspired by?",a:["Zoro","Sanji","Luffy"],correct:2,why:"The one and only Luffy! Now let's find that treasure. 🏴‍☠️"}
+];
+let qi=0,done=0,answered=false;
+const qTitle=document.getElementById('qTitle'),qText=document.getElementById('qText'),answers=document.getElementById('answers'),feedback=document.getElementById('feedback'),next=document.getElementById('next');
+function renderQ(){answered=false;next.disabled=true;feedback.textContent='';qTitle.textContent=`Mission ${qi+1}: ${['A little memory check','The day we met','The captain question'][qi]}`;qText.textContent=qs[qi].q;answers.innerHTML='';qs[qi].a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>choose(i);answers.appendChild(b)})}
+function choose(i){if(answered)return;answered=true;if(i===qs[qi].correct){done++;feedback.textContent='✓ '+qs[qi].why;feedback.style.color='#a9f0c8';next.disabled=false;answers.querySelectorAll('button')[i].style.borderColor='#a9f0c8'}else{feedback.textContent='Not this one, Captain! Try another answer.';feedback.style.color='#ffb7c9';answered=false}}
+next.onclick=()=>{if(qi<2){qi++;renderQ()}else{document.getElementById('quiz').classList.add('hidden');document.getElementById('unlocked').classList.remove('hidden');document.getElementById('chest').textContent='🔓';document.getElementById('quizProgress').textContent='3 / 3 missions complete';burst()}};
+renderQ();
+function openLetter(){const l=document.getElementById('letterText');l.style.display='block';document.getElementById('letterHint').textContent='A letter from me to you. Read it whenever you need a reminder that you are loved.';document.getElementById('envelope').textContent='💖';l.scrollIntoView({behavior:'smooth',block:'center'});burst()}
+document.getElementById('envelope').addEventListener('click',openLetter);document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+document.getElementById('celebrate').onclick=burst;
+
+const slides=[...document.querySelectorAll('.slide')];let slideIndex=0;let slideTimer;const dots=document.getElementById('slideDots');
+function showSlide(n){slideIndex=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===slideIndex));if(dots){dots.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===slideIndex));}}
+if(slides.length&&dots){slides.forEach((_,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label',`Show photo ${i+1}`);d.addEventListener('click',()=>{showSlide(i);restartSlides()});dots.appendChild(d)});document.getElementById('prevSlide').addEventListener('click',()=>{showSlide(slideIndex-1);restartSlides()});document.getElementById('nextSlide').addEventListener('click',()=>{showSlide(slideIndex+1);restartSlides()});function restartSlides(){clearInterval(slideTimer);slideTimer=setInterval(()=>showSlide(slideIndex+1),5000)}showSlide(0);restartSlides();}
+
+const audio=document.getElementById('song'),musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',()=>{if(!audio.src){alert('The song file is missing from this website folder.');return}if(audio.paused){audio.play();musicBtn.textContent='Ⅱ Pause our song'}else{audio.pause();musicBtn.textContent='♫ Play our song'}});
+</script>
+</body>
+</html>
