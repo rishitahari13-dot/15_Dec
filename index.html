@@ -19,7 +19,7 @@ input[type=password]{width:100%;padding:14px;border-radius:12px;border:1px solid
 #error{min-height:1.4em;color:#ffb7c9;font: .9rem Arial}
 nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(14px,4vw,50px);background:#061525eF;border-bottom:1px solid #ffffff20;backdrop-filter:blur(12px)}
 .brand{color:var(--gold);font-weight:bold;letter-spacing:.08em}nav .links{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#f9e8c8;text-decoration:none;font: .78rem Arial,sans-serif}
-.music{display:flex;align-items:center;gap:8px}.music button{padding:8px 13px;font: .8rem Arial,sans-serif}
+.music{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.music audio.fallback{display:block;height:36px;max-width:240px}.music button{padding:8px 13px;font: .8rem Arial,sans-serif}
 section{padding:90px 22px;max-width:1100px;margin:auto;scroll-margin-top:70px}.hero{min-height:88vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;max-width:none;background:radial-gradient(ellipse at 50% 100%,#1e7190 0,#0b3552 35%,#07182b 75%)}
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(155deg,transparent 0 42px,#8de8e30b 43px 45px);animation:drift 18s linear infinite}
 @keyframes drift{to{background-position:500px 0}}
@@ -85,7 +85,7 @@ footer{text-align:center;padding:35px;color:#a9c0cf;font: .8rem Arial,sans-serif
 <nav>
  <div class="brand">☠ THE MANU VOYAGE</div>
  <div class="links"><a href="#memories">MEMORIES</a><a href="#mission">MISSION</a><a href="#future">FUTURE</a><a href="#letter">LETTER</a></div>
- <div class="music"><button class="btn ghost" id="musicBtn">♫ Play our song</button><audio id="song" src="paper-rings.mp3" preload="none" loop></audio></div>
+ <div class="music"><button type="button" class="btn ghost" id="musicBtn" aria-pressed="false">♫ Play our song</button><audio id="song" preload="metadata" loop playsinline><source src="paper-rings.mp3" type="audio/mpeg"></audio></div>
 </nav>
 <main>
 <section class="hero" id="home">
@@ -197,7 +197,25 @@ function showSlide(n){slideIndex=(n+slides.length)%slides.length;slides.forEach(
 if(slides.length&&dots){slides.forEach((_,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label',`Show photo ${i+1}`);d.addEventListener('click',()=>{showSlide(i);restartSlides()});dots.appendChild(d)});document.getElementById('prevSlide').addEventListener('click',()=>{showSlide(slideIndex-1);restartSlides()});document.getElementById('nextSlide').addEventListener('click',()=>{showSlide(slideIndex+1);restartSlides()});function restartSlides(){clearInterval(slideTimer);slideTimer=setInterval(()=>showSlide(slideIndex+1),5000)}showSlide(0);restartSlides();}
 
 const audio=document.getElementById('song'),musicBtn=document.getElementById('musicBtn');
-musicBtn.addEventListener('click',()=>{if(!audio.src){alert('The song file is missing from this website folder.');return}if(audio.paused){audio.play();musicBtn.textContent='Ⅱ Pause our song'}else{audio.pause();musicBtn.textContent='♫ Play our song'}});
+const PLAY_LABEL='♫ Play our song',PAUSE_LABEL='Ⅱ Pause our song',LOADING_LABEL='♫ Loading song…';
+function setMusicLabel(t,pressed){musicBtn.textContent=t;musicBtn.setAttribute('aria-pressed',pressed?'true':'false')}
+function showNativePlayer(){audio.controls=true;audio.classList.add('fallback')}
+audio.addEventListener('playing',()=>setMusicLabel(PAUSE_LABEL,true));
+audio.addEventListener('pause',()=>setMusicLabel(PLAY_LABEL,false));
+audio.addEventListener('waiting',()=>{if(!audio.paused)setMusicLabel(LOADING_LABEL,true)});
+audio.addEventListener('error',()=>{setMusicLabel(PLAY_LABEL,false);showNativePlayer()},true);
+musicBtn.addEventListener('click',()=>{
+ if(!audio.paused){audio.pause();return}
+ setMusicLabel(LOADING_LABEL,true);
+ if(audio.networkState===HTMLMediaElement.NETWORK_NO_SOURCE||audio.error){audio.load()}
+ const p=audio.play();
+ if(p&&typeof p.catch==='function'){p.catch(err=>{
+  if(err&&err.name==='AbortError')return;
+  setMusicLabel(PLAY_LABEL,false);
+  // The browser blocked or could not start playback: show the built-in player so the song can still be played directly.
+  showNativePlayer();
+ })}
+});
 </script>
 </body>
 </html>
